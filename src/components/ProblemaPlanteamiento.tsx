@@ -4,13 +4,13 @@ export function ProblemaPlanteamiento() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <span className="inline-block bg-orange-100 text-orange-800 px-4 py-1 rounded-full mb-4">
-            Planteamiento del Problema
+            El Desafío
           </span>
           <h2 className="text-gray-900 mb-4">
-            El Desafío de la Fragmentación
+            Problemática del Comercio Amazónico
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            La información sobre el Amazonas es vasta, crítica y peligrosamente fragmentada
+            Las comunidades amazónicas enfrentan barreras significativas para comercializar sus productos
           </p>
         </div>
 
@@ -24,12 +24,13 @@ export function ProblemaPlanteamiento() {
             </div>
             <div>
               <h3 className="text-gray-900 mb-3">
-                El Problema Crítico
+                El Problema Principal
               </h3>
               <p className="text-gray-700">
-                Los datos residen en silos: bases de datos de ONGs, registros gubernamentales, estudios 
-                académicos en PDF y repositorios de universidades. No existe un sistema unificado que pueda 
-                gestionar esta complejidad.
+                Los artesanos y productores amazónicos poseen conocimientos ancestrales y crean productos 
+                de extraordinaria calidad, pero carecen de acceso directo a mercados globales. Los 
+                intermediarios tradicionales capturan la mayor parte del valor, dejando a las comunidades 
+                con ingresos mínimos que no reflejan el verdadero valor de su trabajo.
               </p>
             </div>
           </div>
@@ -37,33 +38,34 @@ export function ProblemaPlanteamiento() {
           <div className="grid md:grid-cols-3 gap-6 mt-8">
             <div className="bg-white rounded-lg p-6 shadow-sm">
               <svg className="w-7 h-7 text-orange-600 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
-              </svg>
-              <p className="text-gray-900 mb-2">Diversidad de Datos</p>
-              <p className="text-sm text-gray-600">
-                Plantas con datos medicinales, jaguares con GPS, comunidades con datos demográficos: 
-                estructuras completamente diferentes.
-              </p>
-            </div>
-
-            <div className="bg-white rounded-lg p-6 shadow-sm">
-              <svg className="w-7 h-7 text-orange-600 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
               </svg>
-              <p className="text-gray-900 mb-2">Escalar Rápidamente</p>
+              <p className="text-gray-900 mb-2">Cadenas de Intermediarios</p>
               <p className="text-sm text-gray-600">
-                Imágenes satelitales, datos de IoT de sensores climáticos y observaciones de campo 
-                crecen exponencialmente.
+                Los productos pasan por múltiples intermediarios antes de llegar al consumidor final, 
+                reduciendo drásticamente las ganancias de los productores.
               </p>
             </div>
 
             <div className="bg-white rounded-lg p-6 shadow-sm">
               <svg className="w-7 h-7 text-orange-600 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              <p className="text-gray-900 mb-2">Flexibilidad</p>
+              <p className="text-gray-900 mb-2">Acceso Limitado</p>
               <p className="text-sm text-gray-600">
-                Los esquemas deben evolucionar al descubrir nuevas especies y patrones de migración.
+                La ubicación remota y la falta de infraestructura digital impiden que las comunidades 
+                lleguen directamente a consumidores conscientes en todo el mundo.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-lg p-6 shadow-sm">
+              <svg className="w-7 h-7 text-orange-600 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <p className="text-gray-900 mb-2">Precios Injustos</p>
+              <p className="text-sm text-gray-600">
+                Sin transparencia en la cadena de suministro, los productores reciben una fracción 
+                mínima del precio final de venta.
               </p>
             </div>
           </div>
@@ -73,14 +75,15 @@ export function ProblemaPlanteamiento() {
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div>
             <h3 className="text-gray-900 mb-6">
-              ¿Por qué SQL Fallaría?
+              Consecuencias del Modelo Tradicional
             </h3>
             <div className="space-y-4">
               <div className="flex gap-4">
                 <div className="w-2 h-2 bg-red-500 rounded-full mt-2 flex-shrink-0" />
                 <div>
                   <p className="text-gray-700">
-                    <strong>Esquema fijo:</strong> Requiere tablas y columnas estrictas predefinidas
+                    <strong>Pobreza persistente:</strong> Las comunidades no pueden generar ingresos 
+                    sostenibles de sus conocimientos y habilidades
                   </p>
                 </div>
               </div>
@@ -88,8 +91,8 @@ export function ProblemaPlanteamiento() {
                 <div className="w-2 h-2 bg-red-500 rounded-full mt-2 flex-shrink-0" />
                 <div>
                   <p className="text-gray-700">
-                    <strong>Imposibilidad práctica:</strong> Almacenar datos tan heterogéneos sería 
-                    extremadamente complejo
+                    <strong>Pérdida cultural:</strong> Sin incentivos económicos, las técnicas ancestrales 
+                    desaparecen con las nuevas generaciones
                   </p>
                 </div>
               </div>
@@ -97,7 +100,8 @@ export function ProblemaPlanteamiento() {
                 <div className="w-2 h-2 bg-red-500 rounded-full mt-2 flex-shrink-0" />
                 <div>
                   <p className="text-gray-700">
-                    <strong>Falta de flexibilidad:</strong> Cada cambio requeriría migraciones costosas de la base de datos
+                    <strong>Degradación ambiental:</strong> Sin alternativas económicas, aumenta la presión 
+                    sobre recursos naturales mediante actividades extractivas
                   </p>
                 </div>
               </div>
@@ -106,14 +110,15 @@ export function ProblemaPlanteamiento() {
 
           <div>
             <h3 className="text-gray-900 mb-6">
-              La Solución NoSQL
+              Nuestra Solución: AmazonIA
             </h3>
             <div className="space-y-4">
               <div className="flex gap-4">
                 <div className="w-2 h-2 bg-emerald-500 rounded-full mt-2 flex-shrink-0" />
                 <div>
                   <p className="text-gray-700">
-                    <strong>Documentos flexibles:</strong> Almacena registros como JSON/BSON sin esquema fijo
+                    <strong>Conexión directa:</strong> Plataforma digital que elimina intermediarios y 
+                    conecta productores con consumidores globales
                   </p>
                 </div>
               </div>
@@ -121,7 +126,8 @@ export function ProblemaPlanteamiento() {
                 <div className="w-2 h-2 bg-emerald-500 rounded-full mt-2 flex-shrink-0" />
                 <div>
                   <p className="text-gray-700">
-                    <strong>Estructura única:</strong> Cada documento puede tener su propia estructura personalizada
+                    <strong>Precios justos:</strong> 85% del precio va directamente a los productores, 
+                    garantizando ingresos dignos
                   </p>
                 </div>
               </div>
@@ -129,7 +135,8 @@ export function ProblemaPlanteamiento() {
                 <div className="w-2 h-2 bg-emerald-500 rounded-full mt-2 flex-shrink-0" />
                 <div>
                   <p className="text-gray-700">
-                    <strong>Escalabilidad horizontal:</strong> Crece fácilmente con el volumen de datos
+                    <strong>Preservación cultural:</strong> Valoramos y promovemos las técnicas ancestrales, 
+                    generando orgullo e incentivos para su continuidad
                   </p>
                 </div>
               </div>

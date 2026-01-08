@@ -1,4 +1,4 @@
-import logo from '../assets/logo.png';
+import logo from 'figma:asset/ace68de9acb2259307e16907ceb10ff04c569a46.png';
 
 export function Hero() {
   return (
@@ -15,20 +15,20 @@ export function Hero() {
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
         <div className="flex justify-center mb-8">
-          <img src={logo} alt="Arapaima" className="h-32 w-32 drop-shadow-2xl" />
+          <img src={logo} alt="AmazonIA" className="h-32 w-32 drop-shadow-2xl" />
         </div>
         
         <h1 className="text-white mb-4">
-          Arapaima
+          AmazonIA
         </h1>
         
         <p className="text-2xl md:text-3xl text-emerald-100 mb-6 max-w-4xl mx-auto">
-          Sistema de Clasificación y Mapeo de Entidades Biológicas y Demográficas de la Amazonía
+          Marketplace de Productos Artesanales y Naturales de la Amazonía
         </p>
         
         <div className="inline-block bg-white/10 backdrop-blur-md px-6 py-3 rounded-full border border-white/20 mb-12">
           <p className="text-lg text-white italic">
-            "Flexibilidad y Escalabilidad para la Biodiversidad más Compleja del Mundo"
+            "Conectando la Sabiduría Ancestral con el Mundo"
           </p>
         </div>
 
@@ -43,13 +43,13 @@ export function Hero() {
             href="#marketplace"
             className="bg-teal-600 text-white px-8 py-3 rounded-lg hover:bg-teal-700 transition-colors shadow-lg"
           >
-            Ver Marketplace
+            Ver Productos
           </a>
           <a 
-            href="#objetivos"
+            href="#mision-vision"
             className="bg-white/20 backdrop-blur-sm text-white px-8 py-3 rounded-lg hover:bg-white/30 transition-colors border border-white/30"
           >
-            Ver objetivos
+            Nuestra Misión
           </a>
         </div>
 
@@ -61,21 +61,21 @@ export function Hero() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
               </svg>
             </div>
-            <div className="text-white mb-2">Flora</div>
+            <div className="text-white mb-2">Artesanías</div>
             <p className="text-sm text-emerald-100">
-              Clasificación y catalogación de especies vegetales amazónicas
+              Productos únicos hechos a mano por comunidades amazónicas
             </p>
           </div>
 
           <div className="bg-white/10 backdrop-blur-md rounded-lg p-6 border border-white/20">
             <div className="flex justify-center mb-3">
               <svg className="w-8 h-8 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
               </svg>
             </div>
-            <div className="text-white mb-2">Fauna</div>
+            <div className="text-white mb-2">Productos Naturales</div>
             <p className="text-sm text-emerald-100">
-              Registro y seguimiento de especies animales y sus hábitats
+              Alimentos, medicinas y cosméticos de la selva amazónica
             </p>
           </div>
 
@@ -85,9 +85,9 @@ export function Hero() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
               </svg>
             </div>
-            <div className="text-white mb-2">Comunidades</div>
+            <div className="text-white mb-2">Comercio Justo</div>
             <p className="text-sm text-emerald-100">
-              Datos demográficos y etnográficos de poblaciones amazónicas
+              Apoyando directamente a las comunidades locales amazónicas
             </p>
           </div>
         </div>
