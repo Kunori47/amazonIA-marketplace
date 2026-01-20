@@ -3,38 +3,38 @@ export function Features() {
     {
       icon: (
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
         </svg>
       ),
-      title: 'Catálogo Diverso',
-      description: 'Amplia variedad de productos: artesanías textiles, cerámicas, joyería, alimentos orgánicos, medicinas naturales y cosméticos.',
+      title: 'Marketplace Especializado',
+      description: 'Plataforma de comercio electrónico diseñada para productos artesanales y agroindustriales amazónicos.',
     },
     {
       icon: (
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
         </svg>
       ),
-      title: 'Certificación de Origen',
-      description: 'Cada producto incluye certificado de autenticidad con información sobre el artesano, técnica utilizada y comunidad de origen.',
+      title: 'Reconocimiento de Imágenes',
+      description: 'IA entrenada para identificar especies de plantas y animales mediante fotografías tomadas in-situ.',
     },
     {
       icon: (
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
         </svg>
       ),
-      title: 'Pagos Seguros',
-      description: 'Sistema de pagos internacional con múltiples opciones: tarjetas de crédito, PayPal, transferencias bancarias.',
+      title: 'Traductor de Texto Jivi',
+      description: 'Algoritmos de NLP para traducir documentos y mensajes entre Español y Jivi con alta precisión.',
     },
     {
       icon: (
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
         </svg>
       ),
-      title: 'Trazabilidad Completa',
-      description: 'Seguimiento en tiempo real del pedido desde la comunidad amazónica hasta la puerta de tu casa.',
+      title: 'Traductor de Audio (STT/TTS)',
+      description: 'Conversión voz-texto-voz para romper la barrera del analfabetismo y facilitar la comunicación oral.',
     },
   ];
 
@@ -46,16 +46,16 @@ export function Features() {
             Características de la Plataforma
           </span>
           <h2 className="text-gray-900 mb-4">
-            Experiencia de Compra Única
+            Herramientas al Servicio de la Comunidad
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Tecnología moderna al servicio del comercio justo y la preservación cultural
+            Innovación tecnológica aplicada para resolver problemas reales de comunicación y comercio
           </p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-8">
           {features.map((feature, index) => (
-            <div 
+            <div
               key={index}
               className="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1"
             >
@@ -78,10 +78,10 @@ export function Features() {
 
         {/* Tech Stack Badges */}
         <div className="mt-16 text-center">
-          <p className="text-gray-600 mb-6">Beneficios de comprar en AmazonIA:</p>
+          <p className="text-gray-600 mb-6">Tecnologías Implementadas:</p>
           <div className="flex flex-wrap justify-center gap-3">
-            {['Comercio Justo', 'Envío Internacional', 'Productos Únicos', 'Impacto Social', 'Sostenibilidad', 'Calidad Artesanal'].map((tech) => (
-              <span 
+            {['React', 'Python', 'TensorFlow', 'OpenAI Whisper', 'FastAPI', 'Supabase'].map((tech) => (
+              <span
                 key={tech}
                 className="bg-white px-6 py-2 rounded-full border-2 border-emerald-200 text-gray-700 hover:border-emerald-400 transition-colors"
               >

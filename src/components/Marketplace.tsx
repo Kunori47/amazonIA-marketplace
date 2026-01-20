@@ -1,6 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { ProductDetail } from './ProductDetail';
+import { AuthModal } from './auth/AuthModal';
+import { useAuth } from '@/hooks/useAuth';
+import { AddProductoModal } from './forms/productos/AddProductoModal';
+import { getProductos } from '@/hooks/productos/useProducto';
 
 export function Marketplace() {
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -10,6 +14,19 @@ export function Marketplace() {
   const [selectedRating, setSelectedRating] = useState<number>(0);
   const [selectedBadges, setSelectedBadges] = useState<string[]>([]);
   const [selectedProduct, setSelectedProduct] = useState<number | null>(null);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authMode, setAuthMode] = useState<'login' | 'register'>('register');
+  const [defaultUserType, setDefaultUserType] = useState<'vendedor' | 'comprador' | undefined>(undefined);
+  const [addProductoModalOpen, setAddProductoModalOpen] = useState(false);
+  const { user, profile } = useAuth();
+
+
+  //función para obtener todos los productos registrados 
+
+  //const productos = getProductos(); 
+
+  //console.log(productos); 
+
 
   const categories = [
     { id: 'all', label: 'Todos los Productos', icon: '🌐' },
@@ -40,6 +57,7 @@ export function Marketplace() {
     'Alta Proteína',
     '100% Natural',
   ];
+
 
   const products = [
     {
@@ -165,8 +183,8 @@ export function Marketplace() {
   ];
 
   const toggleBadge = (badge: string) => {
-    setSelectedBadges(prev => 
-      prev.includes(badge) 
+    setSelectedBadges(prev =>
+      prev.includes(badge)
         ? prev.filter(b => b !== badge)
         : [...prev, badge]
     );
@@ -175,11 +193,11 @@ export function Marketplace() {
   const filteredProducts = products.filter(product => {
     // Category filter
     const matchesCategory = selectedCategory === 'all' || product.category === selectedCategory;
-    
+
     // Search filter
-    const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
-                         product.description.toLowerCase().includes(searchTerm.toLowerCase());
-    
+    const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      product.description.toLowerCase().includes(searchTerm.toLowerCase());
+
     // Price filter
     let matchesPrice = true;
     if (selectedPriceRange !== 'all') {
@@ -193,14 +211,14 @@ export function Marketplace() {
         matchesPrice = product.price >= 100;
       }
     }
-    
+
     // Rating filter
     const matchesRating = selectedRating === 0 || product.rating >= selectedRating;
-    
+
     // Badges filter
-    const matchesBadges = selectedBadges.length === 0 || 
-                         selectedBadges.every(badge => product.badges.includes(badge));
-    
+    const matchesBadges = selectedBadges.length === 0 ||
+      selectedBadges.every(badge => product.badges.includes(badge));
+
     return matchesCategory && matchesSearch && matchesPrice && matchesRating && matchesBadges;
   });
 
@@ -218,11 +236,50 @@ export function Marketplace() {
 
   const currentProduct = selectedProduct ? products.find(p => p.id === selectedProduct) : null;
 
+  const handleRegisterAsSeller = () => {
+    if (user) {
+      // Si ya está logueado, redirigir a dashboard o perfil
+      alert('Ya estás logueado. Aquí podrías redirigir al dashboard del vendedor.');
+    } else {
+      // Si no está logueado, abrir modal de registro con tipo vendedor
+      setAuthMode('register');
+      setDefaultUserType('vendedor');
+      setAuthModalOpen(true);
+    }
+  };
+
+  const handleAddProducto = () => {
+    // Verificar si el usuario está logueado
+    if (!user) {
+      // No está logueado, abrir modal de login
+      setAuthMode('login');
+      setAuthModalOpen(true);
+      return;
+    }
+
+    // Verificar si es vendedor
+    if (profile?.tipo !== 'vendedor') {
+      alert('Solo los vendedores pueden agregar productos. Por favor, regístrate como vendedor.');
+      return;
+    }
+
+    // Abrir modal para agregar producto
+    setAddProductoModalOpen(true);
+  };
+
+  const handleMoreInfo = () => {
+    // Scroll to a specific section or open info modal
+    const featuresSection = document.getElementById('features');
+    if (featuresSection) {
+      featuresSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <section id="marketplace" className="py-20 bg-gradient-to-br from-teal-50 via-emerald-50 to-cyan-50">
       {/* Product Detail Modal */}
       {currentProduct && (
-        <ProductDetail 
+        <ProductDetail
           product={currentProduct}
           onClose={() => setSelectedProduct(null)}
           onAddToCart={(id) => {
@@ -231,7 +288,7 @@ export function Marketplace() {
           }}
         />
       )}
-      
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">
@@ -267,17 +324,31 @@ export function Marketplace() {
               </svg>
               <span className="text-gray-700">{cart.length}</span>
             </div>
+
+            {/* Barra para registrar nuevos productos */}
+            {user && (
+              <div>
+
+                <button
+                  onClick={handleAddProducto}
+                  className="bg-emerald-600 text-white px-8 py-3 rounded-lg hover:bg-emerald-700 transition-colors shadow-lg">
+                  Agregar Producto
+                </button>
+              </div>
+            )}
           </div>
         </div>
 
+
+
         {/* Main Content: Sidebar + Products */}
-        <div className="flex flex-col lg:flex-row gap-8">
+        <div className="flex flex-col lg:flex-row gap-8 mt-12">
           {/* Left Sidebar - Filters */}
           <aside className="lg:w-72 flex-shrink-0">
             <div className="bg-white rounded-xl shadow-lg p-6 sticky top-4 max-h-[calc(100vh-2rem)] overflow-y-auto">
               <div className="flex items-center justify-between mb-6">
                 <h3 className="text-gray-900">Filtros</h3>
-                <button 
+                <button
                   onClick={clearFilters}
                   className="text-sm text-emerald-600 hover:text-emerald-700 transition-colors"
                 >
@@ -293,11 +364,10 @@ export function Marketplace() {
                     <button
                       key={category.id}
                       onClick={() => setSelectedCategory(category.id)}
-                      className={`w-full text-left px-4 py-2.5 rounded-lg transition-all flex items-center gap-3 ${
-                        selectedCategory === category.id
+                      className={`w-full text-left px-4 py-2.5 rounded-lg transition-all flex items-center gap-3 ${selectedCategory === category.id
                           ? 'bg-emerald-600 text-white shadow-md'
                           : 'bg-gray-50 text-gray-700 hover:bg-gray-100'
-                      }`}
+                        }`}
                     >
                       <span className="text-lg">{category.icon}</span>
                       <span className="text-sm">{category.label}</span>
@@ -339,15 +409,14 @@ export function Marketplace() {
                     <button
                       key={rating}
                       onClick={() => setSelectedRating(selectedRating === rating ? 0 : rating)}
-                      className={`w-full text-left px-4 py-2 rounded-lg transition-all flex items-center gap-2 ${
-                        selectedRating === rating
+                      className={`w-full text-left px-4 py-2 rounded-lg transition-all flex items-center gap-2 ${selectedRating === rating
                           ? 'bg-emerald-50 border-2 border-emerald-600'
                           : 'bg-gray-50 hover:bg-gray-100'
-                      }`}
+                        }`}
                     >
                       <div className="flex items-center">
                         {[...Array(5)].map((_, i) => (
-                          <svg 
+                          <svg
                             key={i}
                             className={`w-4 h-4 ${i < rating ? 'text-amber-400' : 'text-gray-300'}`}
                             fill="currentColor"
@@ -408,7 +477,7 @@ export function Marketplace() {
             {filteredProducts.length > 0 ? (
               <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6 mb-12">
                 {filteredProducts.map((product) => (
-                  <div 
+                  <div
                     key={product.id}
                     className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 overflow-hidden border border-gray-100"
                   >
@@ -422,7 +491,7 @@ export function Marketplace() {
                       {/* Badges */}
                       <div className="absolute top-3 left-3 flex flex-col gap-2">
                         {product.badges.slice(0, 2).map((badge, index) => (
-                          <span 
+                          <span
                             key={index}
                             className="bg-emerald-600 text-white text-xs px-3 py-1 rounded-full shadow-lg"
                           >
@@ -451,7 +520,7 @@ export function Marketplace() {
                       <div className="flex items-center gap-2 mb-3">
                         <div className="flex items-center">
                           {[...Array(5)].map((_, i) => (
-                            <svg 
+                            <svg
                               key={i}
                               className={`w-4 h-4 ${i < Math.floor(product.rating) ? 'text-amber-400' : 'text-gray-300'}`}
                               fill="currentColor"
@@ -491,7 +560,7 @@ export function Marketplace() {
                           <div className="text-gray-900">${product.price.toFixed(2)}</div>
                           <div className="text-xs text-gray-500">+ envío</div>
                         </div>
-                        <button 
+                        <button
                           onClick={() => setSelectedProduct(product.id)}
                           className="bg-emerald-600 text-white px-6 py-2 rounded-lg hover:bg-emerald-700 transition-colors flex items-center gap-2"
                         >
@@ -514,7 +583,7 @@ export function Marketplace() {
                 <p className="text-gray-600 mb-4">
                   Intenta ajustar tus filtros o realiza una nueva búsqueda
                 </p>
-                <button 
+                <button
                   onClick={clearFilters}
                   className="bg-emerald-600 text-white px-6 py-2 rounded-lg hover:bg-emerald-700 transition-colors"
                 >
@@ -600,7 +669,7 @@ export function Marketplace() {
             ¿Eres Productor Amazónico?
           </h3>
           <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
-            Únete a nuestra plataforma y vende tus productos directamente a clientes de todo el mundo. 
+            Únete a nuestra plataforma y vende tus productos directamente a clientes de todo el mundo.
             Sin intermediarios, con precios justos y apoyo técnico.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
@@ -612,6 +681,20 @@ export function Marketplace() {
             </button>
           </div>
         </div>
+
+        {/* Auth Modal */}
+        <AuthModal
+          isOpen={authModalOpen}
+          onClose={() => setAuthModalOpen(false)}
+          initialMode={authMode}
+          defaultUserType={defaultUserType}
+        />
+
+        {/* Add Producto Modal */}
+        <AddProductoModal
+          isOpen={addProductoModalOpen}
+          onClose={() => setAddProductoModalOpen(false)}
+        />
       </div>
     </section>
   );
